@@ -119,6 +119,12 @@ docker build -t $ACR/multi-agent-spa:latest .
 docker push $ACR/multi-agent-spa:latest
 ```
 
+The deployment workflow builds and pushes a SHA-tagged SPA image and updates the
+Container App, creating a new revision. If the app uses multiple-revision mode,
+verify the new revision is healthy and receiving all traffic, then deactivate
+the old revisions in the Azure portal or with `az containerapp revision deactivate`.
+Otherwise old revisions can continue running the vulnerable image.
+
 ---
 
 ## Scenario Details
